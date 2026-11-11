@@ -169,21 +169,27 @@ class BrokerTest(unittest.TestCase):
         self.assertIsNotNone(self.broker._response_time)
         self.connection_mock.assert_called_with(('1.2.3.4', 8883), timeout=ANY)
 
-    def test_response_time_uses_monotonic_clock_not_wall_clock(self):
-        # The wall clock jumps backwards during the probe (NTP step, DST,
-        # VM resume). The measured time must come from the monotonic clock.
+    def test_response_time_comes_from_the_monotonic_clock(self):
+        # A wall-clock step (NTP, DST, VM resume) during the probe must not
+        # change the measured time: only time.monotonic() may be consulted.
         self.broker._parse("broker_guid;8883;broker.fake.com;1.2.3.4")
-        with patch('time.monotonic', side_effect=[100.0, 100.25]),                 patch('time.time', side_effect=[5000.0, 1000.0, 1000.0, 1000.0]):
+        with patch('dxlclient.broker.time') as time_mock:
+            time_mock.monotonic.side_effect = [100.0, 100.25]
+            time_mock.time.side_effect = AssertionError("wall clock used")
             self.broker._connect_to_broker()
         self.assertEqual(0.25, self.broker._response_time)
+        self.assertFalse(self.broker._response_from_ip_address)
 
-    def test_response_time_never_negative_with_ip_address_fallback(self):
+    def test_response_time_is_measured_anew_for_the_ip_address_fallback(self):
+        # Only the second (successful) attempt counts: 7.75 - 7.5, not
+        # 7.75 - 7.0 and never negative.
         self.connection_mock.side_effect = [socket.error, self.socket_mock]
         self.broker._parse("broker_guid;8883;broker.fake.com;1.2.3.4")
-        with patch('time.monotonic', side_effect=[7.0, 7.5, 7.5]):
+        with patch('dxlclient.broker.time') as time_mock:
+            time_mock.monotonic.side_effect = [7.0, 7.5, 7.75]
             self.broker._connect_to_broker()
         self.assertTrue(self.broker._response_from_ip_address)
-        self.assertGreaterEqual(self.broker._response_time, 0)
+        self.assertEqual(0.25, self.broker._response_time)
 
     def test_close_once(self):
         self.broker._parse("broker_guid;8883;broker.fake.com;1.2.3.4")
