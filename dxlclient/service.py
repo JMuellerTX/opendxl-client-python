@@ -276,9 +276,11 @@ class ServiceRegistrationInfo(_BaseObject):
         :return: None.
         """
         with self._registration_sync:
-            end_time = int(time.time()) + timeout
+            # Monotonic clock (float seconds): a wall-clock step must not
+            # change the deadline, and no truncation to whole seconds.
+            end_time = time.monotonic() + timeout
             while not self._registration_occurred:
-                self._wait_for_registration_notification(end_time - int(time.time()))
+                self._wait_for_registration_notification(end_time - time.monotonic())
 
     def _notify_registration_succeeded(self):
         """
@@ -299,10 +301,11 @@ class ServiceRegistrationInfo(_BaseObject):
         :param timeout: The amount of time to wait for the unregistration to occur.
         :return: None.
         """
-        end_time = int(time.time()) + timeout
+        # Monotonic clock, see _wait_for_registration
+        end_time = time.monotonic() + timeout
         with self._registration_sync:
             while not self._unregistration_occurred:
-                self._wait_for_registration_notification(end_time - int(time.time()))
+                self._wait_for_registration_notification(end_time - time.monotonic())
 
     #@synchronized
     def _notify_unregistration_succeeded(self):
@@ -415,7 +418,8 @@ class _ServiceRegistrationHandler(_BaseObject):
             raise DxlException("Client not defined")
         with self.lock:
             # Send the unregister event only if the register event was sent before and TTL has not yet expired.
-            current_time = int(time.time())
+            # Same clock as update_register_time(): only the elapsed time is compared.
+            current_time = int(time.monotonic())
             last_register_time = self.get_register_time()
 
             if last_register_time > 0 and (current_time - last_register_time) <= (self.ttl * 60):
@@ -437,21 +441,24 @@ class _ServiceRegistrationHandler(_BaseObject):
 
     def get_register_time(self):
         """
-        Returns the last registration time in milliseconds.
+        Returns the last registration time in whole seconds of the monotonic
+        clock (``time.monotonic()``). It is not a wall-clock timestamp and is
+        only meaningful as the start of the elapsed TTL time.
 
-        :return The last registration time in milliseconds, or 0L if not registered.
+        :return The last registration time in seconds, or 0 if not registered.
         """
         with self.lock:
             return self.register_time
 
     def update_register_time(self):
         """
-        Updates the last registration time in milliseconds.
+        Updates the last registration time (whole seconds of the monotonic
+        clock, see :meth:`get_register_time`).
 
         :return: None.
         """
         with self.lock:
-            self.register_time = int(time.time())
+            self.register_time = int(time.monotonic())
 
     def mark_for_deletion(self):
         """
