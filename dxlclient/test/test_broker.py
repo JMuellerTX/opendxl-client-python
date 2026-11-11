@@ -191,6 +191,19 @@ class BrokerTest(unittest.TestCase):
         self.assertTrue(self.broker._response_from_ip_address)
         self.assertEqual(0.25, self.broker._response_time)
 
+    def test_failed_probe_clears_the_previous_measurement(self):
+        # A broker that answered once and is gone at the next probe must not
+        # keep its old response time (it would sort first and be tried).
+        self.broker._parse("broker_guid;8883;broker.fake.com;1.2.3.4")
+        self.broker._connect_to_broker()
+        self.assertIsNotNone(self.broker._response_time)
+        self.assertFalse(self.broker._response_from_ip_address)
+
+        self.connection_mock.side_effect = socket.error
+        self.broker._connect_to_broker()
+        self.assertIsNone(self.broker._response_time)
+        self.assertIsNone(self.broker._response_from_ip_address)
+
     def test_close_once(self):
         self.broker._parse("broker_guid;8883;broker.fake.com;1.2.3.4")
         self.broker._connect_to_broker()
