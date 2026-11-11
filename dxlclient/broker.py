@@ -10,7 +10,7 @@ Contains the :class:`Broker` class, which represents a DXL message broker.
 from __future__ import absolute_import
 import re
 import socket
-import datetime
+import time
 import logging
 import socks
 
@@ -68,7 +68,8 @@ class Broker(_BaseObject):
         self.port = port
         # The broker response came from the secondary test using the IP address
         self._response_from_ip_address = None
-        # The broker response time in nanoseconds, or None if no response or not tested
+        # The broker response time in seconds (float, measured with the monotonic clock),
+        # or None if no response or not tested
         self._response_time = None
 
     @property
@@ -249,29 +250,29 @@ class Broker(_BaseObject):
         proxy_port = proxy.get("proxy_port", None)
         proxy_available = bool(proxy_addr is not None and proxy_port is not None)
         try:
-            start = datetime.datetime.now()
+            start = time.monotonic()
             if proxy_available:
                 logger.debug("Using proxy for connection: %s:%s", proxy_addr, proxy_port)
                 broker_s = socks.create_connection((self._host_name, self._port), timeout=1.0, **proxy)
             else:
                 logger.debug("Not using proxy for connection.")
                 broker_s = socket.create_connection((self._host_name, self._port), timeout=1.0)
-            end = datetime.datetime.now()
+            end = time.monotonic()
             self._response_from_ip_address = False
-            self._response_time = (end - start).total_seconds()
+            self._response_time = end - start
         except socket.error as msg:
             if self._ip_address:
                 try:
-                    start = datetime.datetime.now()
+                    start = time.monotonic()
                     if proxy_available:
                         logger.debug("Using proxy for connection: %s:%s", proxy_addr, proxy_port)
                         broker_s = socks.create_connection((self._ip_address, self._port), timeout=1.0, **proxy)
                     else:
                         logger.debug("Not using proxy for connection.")
                         broker_s = socket.create_connection((self._ip_address, self._port), timeout=1.0)
-                    end = datetime.datetime.now()
+                    end = time.monotonic()
                     self._response_from_ip_address = True
-                    self._response_time = (end - start).total_seconds()
+                    self._response_time = end - start
                 except socket.error as msg:
                     logger.error(
                         "Socket could not be created. Error Code: %s. Message: %s.",

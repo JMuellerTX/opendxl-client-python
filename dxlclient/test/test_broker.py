@@ -169,6 +169,22 @@ class BrokerTest(unittest.TestCase):
         self.assertIsNotNone(self.broker._response_time)
         self.connection_mock.assert_called_with(('1.2.3.4', 8883), timeout=ANY)
 
+    def test_response_time_uses_monotonic_clock_not_wall_clock(self):
+        # The wall clock jumps backwards during the probe (NTP step, DST,
+        # VM resume). The measured time must come from the monotonic clock.
+        self.broker._parse("broker_guid;8883;broker.fake.com;1.2.3.4")
+        with patch('time.monotonic', side_effect=[100.0, 100.25]),                 patch('time.time', side_effect=[5000.0, 1000.0, 1000.0, 1000.0]):
+            self.broker._connect_to_broker()
+        self.assertEqual(0.25, self.broker._response_time)
+
+    def test_response_time_never_negative_with_ip_address_fallback(self):
+        self.connection_mock.side_effect = [socket.error, self.socket_mock]
+        self.broker._parse("broker_guid;8883;broker.fake.com;1.2.3.4")
+        with patch('time.monotonic', side_effect=[7.0, 7.5, 7.5]):
+            self.broker._connect_to_broker()
+        self.assertTrue(self.broker._response_from_ip_address)
+        self.assertGreaterEqual(self.broker._response_time, 0)
+
     def test_close_once(self):
         self.broker._parse("broker_guid;8883;broker.fake.com;1.2.3.4")
         self.broker._connect_to_broker()
