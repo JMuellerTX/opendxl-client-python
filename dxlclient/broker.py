@@ -246,6 +246,10 @@ class Broker(_BaseObject):
         :return: None
         """
         broker_s = None
+        # Forget the result of an earlier probe: a broker that has gone away
+        # must not keep its old response time (it would be sorted first).
+        self._response_time = None
+        self._response_from_ip_address = None
         proxy_addr = proxy.get("proxy_addr", None)
         proxy_port = proxy.get("proxy_port", None)
         proxy_available = bool(proxy_addr is not None and proxy_port is not None)
