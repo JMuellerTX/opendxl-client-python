@@ -239,7 +239,8 @@ Der Konstruktor initialisiert außerdem zwei Felder für die Ergebnisse der Verb
 ```python
 # The broker response came from the secondary test using the IP address
 self._response_from_ip_address = None
-# The broker response time in nanoseconds, or None if no response or not tested
+# The broker response time in seconds (float, measured with the monotonic clock),
+        # or None if no response or not tested
 self._response_time = None
 ```
 
@@ -329,10 +330,10 @@ Zusätzliche interne Methoden:
 - `_get_array_element_or_none(arr, arr_position)` (`L193`) — gibt das Arrayelement an der angegebenen Position zurück oder `None`, falls außerhalb des Bereichs.
 - `_parse(self, broker_string)` (`L196`) — erstellt einen `Broker` aus einer Broker-String im Format `[UniqueId];[Port];[HostName];[IpAddress]` (Felder getrennt durch `_FIELD_SEPARATOR = ';'`).
 - `_to_broker_string(self)` (`L220`) — serialisiert den Broker zurück in dieses String-Format.
-- `_connect_to_broker(self, **proxy)` (`L239`) — versucht, eine Socket-Verbindung herzustellen, optional unter Verwendung eines SOCKS-Proxy (das Modul importiert `socks`). Es erfasst die Antwortzeit (in Nanosekunden) und, ob die Verbindung über IP oder Hostname erfolgreich war, und befüllt `_response_time` und `_response_from_ip_address`.
+- `_connect_to_broker(self, **proxy)` (`L239`) — versucht, eine Socket-Verbindung herzustellen, optional unter Verwendung eines SOCKS-Proxy (das Modul importiert `socks`). Vor jeder Probe setzt es `_response_time` und `_response_from_ip_address` auf `None` zurück; anschließend erfasst es die Antwortzeit (in Sekunden, gemessen mit `time.monotonic()`) und, ob die Verbindung über IP oder Hostname erfolgreich war, und befüllt `_response_time` und `_response_from_ip_address`.
 - `_is_port_number(port)` (`L288`) — statischer Helper zur Validierung, ob ein Wert eine gültige Portnummer ist.
 
-Das Modul importiert `re`, `socket`, `datetime`, `logging` und `socks`, um URI-Parsing, Verbindungstests und Proxy-Verarbeitung zu unterstützen.
+Das Modul importiert `re`, `socket`, `time`, `logging` und `socks`, um URI-Parsing, Verbindungstests und Proxy-Verarbeitung zu unterstützen.
 
 ---
 

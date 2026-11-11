@@ -239,7 +239,8 @@ The constructor also initializes two connection-test result fields:
 ```python
 # The broker response came from the secondary test using the IP address
 self._response_from_ip_address = None
-# The broker response time in nanoseconds, or None if no response or not tested
+# The broker response time in seconds (float, measured with the monotonic clock),
+        # or None if no response or not tested
 self._response_time = None
 ```
 
@@ -329,10 +330,10 @@ Additional internal methods:
 - `_get_array_element_or_none(arr, arr_position)` (`L193`) — returns the array element at the given position, or `None` if out of range.
 - `_parse(self, broker_string)` (`L196`) — constructs a `Broker` from a broker string in the format `[UniqueId];[Port];[HostName];[IpAddress]` (fields separated by `_FIELD_SEPARATOR = ';'`).
 - `_to_broker_string(self)` (`L220`) — serializes the broker back to that string format.
-- `_connect_to_broker(self, **proxy)` (`L239`) — attempts to establish a socket connection, optionally using a SOCKS proxy (the module imports `socks`). It records the response time (in nanoseconds) and whether the connection succeeded via IP or hostname, populating `_response_time` and `_response_from_ip_address`.
+- `_connect_to_broker(self, **proxy)` (`L239`) — attempts to establish a socket connection, optionally using a SOCKS proxy (the module imports `socks`). Before each probe it resets `_response_time` and `_response_from_ip_address` to `None`; it then records the response time (in seconds, measured with `time.monotonic()`) and whether the connection succeeded via IP or hostname, populating `_response_time` and `_response_from_ip_address`.
 - `_is_port_number(port)` (`L288`) — static helper validating that a value is a valid port number.
 
-The module imports `re`, `socket`, `datetime`, `logging`, and `socks` to support URI parsing, connection testing, and proxy handling.
+The module imports `re`, `socket`, `time`, `logging`, and `socks` to support URI parsing, connection testing, and proxy handling.
 
 ---
 
