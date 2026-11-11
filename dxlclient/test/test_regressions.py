@@ -524,6 +524,135 @@ class ServiceRegistrationRetryTest(unittest.TestCase):
             handler.destroy(unregister=False)
 
 
+class MonotonicClockTest(unittest.TestCase):
+    """
+    Timeouts, deadlines and the service TTL are durations: a wall-clock step
+    (NTP, DST, VM resume) must neither extend nor cut them short. Only
+    time.monotonic() may be consulted; time.time() raises in every test.
+    """
+
+    @staticmethod
+    def _patch_clock(module, monotonic_values):
+        time_patch = patch(module + ".time")
+        time_mock = time_patch.start()
+        time_mock.monotonic.side_effect = monotonic_values
+        time_mock.time.side_effect = AssertionError("wall clock used")
+        return time_patch, time_mock
+
+    def test_sync_request_deadline_uses_the_monotonic_clock(self):
+        request_manager = RequestManager(MockDxlClient())
+        request = Request(destination_topic="/test/service")
+        request_manager.sync_wait_message_condition = MagicMock()
+        time_patch, time_mock = self._patch_clock(
+            "dxlclient._request_manager", [100.0, 100.25, 101.0])
+        try:
+            with self.assertRaises(WaitTimeoutException):
+                request_manager.wait_for_response(request, 1.0)
+        finally:
+            time_patch.stop()
+        # deadline 101.0: waited for the remaining 0.75 s, then timed out
+        request_manager.sync_wait_message_condition.wait.assert_called_once_with(0.75)
+        self.assertEqual(3, time_mock.monotonic.call_count)
+
+    def test_packet_ack_wait_uses_the_monotonic_clock(self):
+        import dxlclient.client as client_module
+        fake_client = MagicMock()
+        fake_client._acked_packets = set()
+        fake_client._MAX_PACKET_ACK_WAIT = 30
+        time_patch, time_mock = self._patch_clock(
+            "dxlclient.client", [500.0, 510.0, 530.0])
+        try:
+            with self.assertRaises(WaitTimeoutException):
+                DxlClient._wait_for_packet_ack(
+                    fake_client, client_module.mqtt.MQTT_ERR_SUCCESS, 42,
+                    "test packet")
+        finally:
+            time_patch.stop()
+        self.assertEqual(
+            [((30,),), ((20,),)],
+            fake_client._wait_packet_ack_condition.wait.call_args_list)
+        self.assertEqual(3, time_mock.monotonic.call_count)
+
+    def _registration_info(self):
+        info = ServiceRegistrationInfo(MagicMock(), "/test/service")
+        info._registration_sync = MagicMock()
+        return info
+
+    def test_registration_wait_uses_the_monotonic_clock(self):
+        info = self._registration_info()
+        time_patch, _ = self._patch_clock(
+            "dxlclient.service", [100.9, 101.0, 110.9])
+        try:
+            with self.assertRaises(DxlException):
+                info._wait_for_registration(10)
+        finally:
+            time_patch.stop()
+            info._destroy(unregister=False)
+        # float deadline 110.9 (no truncation to whole seconds): 9.9 s left
+        wait_args = info._registration_sync.wait.call_args_list
+        self.assertEqual(1, len(wait_args))
+        self.assertAlmostEqual(9.9, wait_args[0][0][0])
+
+    def test_unregistration_wait_uses_the_monotonic_clock(self):
+        info = self._registration_info()
+        time_patch, _ = self._patch_clock(
+            "dxlclient.service", [100.9, 101.0, 110.9])
+        try:
+            with self.assertRaises(DxlException):
+                info._wait_for_unregistration(10)
+        finally:
+            time_patch.stop()
+            info._destroy(unregister=False)
+        wait_args = info._registration_sync.wait.call_args_list
+        self.assertEqual(1, len(wait_args))
+        self.assertAlmostEqual(9.9, wait_args[0][0][0])
+
+    def _registered_handler(self, register_clock):
+        client = MagicMock()
+        client.connected = True
+        info = ServiceRegistrationInfo(client, "/test/service")
+        info.add_topic("/test/service/topic", MockRequestCallback())
+        handler = _ServiceRegistrationHandler(client, info)
+        time_patch, _ = self._patch_clock("dxlclient.service", [register_clock])
+        try:
+            handler.update_register_time()
+        finally:
+            time_patch.stop()
+        return client, handler
+
+    def test_unregister_is_sent_within_the_ttl_on_the_monotonic_clock(self):
+        client, handler = self._registered_handler(1000.0)
+        try:
+            self.assertEqual(1000, handler.get_register_time())
+            # exactly at the TTL boundary: still registered at the broker
+            time_patch, _ = self._patch_clock(
+                "dxlclient.service", [1000.0 + handler.ttl * 60])
+            try:
+                handler.send_unregister_service_event()
+            finally:
+                time_patch.stop()
+            self.assertEqual(1, client.sync_request.call_count)
+            from dxlclient.service import _ServiceManager
+            self.assertEqual(
+                _ServiceManager.DXL_SERVICE_UNREGISTER_REQUEST_CHANNEL,
+                client.sync_request.call_args[0][0].destination_topic)
+        finally:
+            handler.destroy(unregister=False)
+
+    def test_unregister_is_omitted_after_the_ttl_on_the_monotonic_clock(self):
+        client, handler = self._registered_handler(1000.0)
+        try:
+            time_patch, _ = self._patch_clock(
+                "dxlclient.service", [1000.0 + handler.ttl * 60 + 1])
+            try:
+                handler.send_unregister_service_event()
+            finally:
+                time_patch.stop()
+            self.assertEqual(0, client.sync_request.call_count)
+        finally:
+            handler.destroy(unregister=False)
+
+
 class ConnectFailureTest(BaseClientTest):
     """
     A failed connect() must not leave the MQTT network loop thread running

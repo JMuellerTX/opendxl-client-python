@@ -1028,14 +1028,16 @@ class DxlClient(_BaseObject):
         """
         with self._wait_packet_ack_condition:
             if result == mqtt.MQTT_ERR_SUCCESS:
-                start = time.time()
+                # Monotonic clock: immune to wall-clock steps (NTP, DST,
+                # VM resume) while waiting for the ACK.
+                start = time.monotonic()
                 try:
                     time_remaining = self._MAX_PACKET_ACK_WAIT
                     while mid not in self._acked_packets and \
                             time_remaining > 0:
                         self._wait_packet_ack_condition.wait(
                             time_remaining)
-                        time_remaining = start - time.time() + \
+                        time_remaining = start - time.monotonic() + \
                                          self._MAX_PACKET_ACK_WAIT
                     if mid not in self._acked_packets:
                         raise WaitTimeoutException("Timeout waiting for " +
