@@ -3,6 +3,7 @@
 from __future__ import absolute_import
 from functools import wraps
 import os
+import socket
 import sys
 from unittest import TestCase
 from dxlclient import DxlClientConfig, DxlClient
@@ -32,6 +33,28 @@ def client_config_path():
         return os.path.abspath(from_env)
     return os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "client_config.cfg")
+
+
+def skip_unless_broker_reachable(testcase):
+    """
+    Skips the calling test when no broker of the test configuration accepts a
+    TCP connection (these tests need a live broker, e.g. the Docker image or
+    one of the compose profiles; see ``TEST_CONFIG_ENV``).
+
+    :param testcase: the running :class:`unittest.TestCase`
+    """
+    config = DxlClientConfig.create_dxl_config_from_file(client_config_path())
+    for broker in config.brokers:
+        for host in (broker.host_name, broker.ip_address):
+            if not host:
+                continue
+            try:
+                socket.create_connection((host, broker.port), timeout=1.0).close()
+                return
+            except (socket.error, OSError):
+                pass
+    testcase.skipTest("No DXL broker reachable via {}".format(
+        client_config_path()))
 
 
 def atomize(lock):

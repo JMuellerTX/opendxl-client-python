@@ -29,7 +29,7 @@ from dxlclient import Broker, DxlClient, DxlClientConfig, DxlException, \
 from dxlclient.callbacks import RequestCallback, ResponseCallback
 from dxlclient.service import _ServiceRegistrationHandler, \
     ServiceRegistrationInfo
-from dxlclient.test.base_test import BaseClientTest, client_config_path
+from dxlclient.test.base_test import BaseClientTest, client_config_path, skip_unless_broker_reachable
 
 # pylint: disable=missing-docstring, protected-access
 
@@ -534,6 +534,7 @@ class ConnectFailureTest(BaseClientTest):
     @attr('system')
     def test_tls_min_version_is_applied_to_the_ssl_context(self):
         import ssl
+        skip_unless_broker_reachable(self)
         config = DxlClientConfig.create_dxl_config_from_file(
             client_config_path())
         config.connect_retries = 0
@@ -647,7 +648,9 @@ class ConnectFailureTest(BaseClientTest):
                              "disconnect() left the reconnect thread running")
             self.assertIsNone(client._thread)
 
+    @attr('system')
     def test_failed_connect_does_not_start_mqtt_loop(self):
+        skip_unless_broker_reachable(self)
         config = DxlClientConfig.create_dxl_config_from_file(
             client_config_path())
         # ``config.brokers`` returns the WebSocket broker list when the
