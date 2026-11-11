@@ -207,10 +207,12 @@ class RequestManager(ResponseCallback):
         message_id = request.message_id
 
         with self.sync_wait_message_lock:
-            wait_end = time.time() + wait
+            # Monotonic clock: a wall-clock step (NTP, DST, VM resume) must
+            # neither extend nor cut short the timeout.
+            wait_end = time.monotonic() + wait
 
             while not message_id in self.sync_wait_message_responses:
-                remaining = wait_end - time.time()
+                remaining = wait_end - time.monotonic()
                 if remaining <= 0:
                     raise WaitTimeoutException("Timeout waiting for response to message: " + message_id)
                 # Only wait for the remaining time so that notifications for
