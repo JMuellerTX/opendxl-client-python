@@ -1,5 +1,3 @@
-I have gathered sufficient grounded detail from the documentation index, features, and the example files. Let me write the documentation now.
-
 # Documentation & Examples — opendxl-client-python
 
 ## 1. Overview

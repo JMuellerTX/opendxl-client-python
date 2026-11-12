@@ -1,5 +1,3 @@
-Ich habe ausreichende Details aus den Quelldateien gesammelt. Lassen Sie mich die Dokumentation auf Basis des fundierten Quellcode-Kontexts und der wörtlich zitierten Auszüge schreiben, die ich gelesen habe.
-
 # DXL-Protokoll & Datenmodell
 
 ## 1. Übersicht

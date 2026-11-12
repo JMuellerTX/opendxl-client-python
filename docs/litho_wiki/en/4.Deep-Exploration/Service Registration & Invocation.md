@@ -1,5 +1,3 @@
-I have enough grounded context to write the documentation. Let me compose it now.
-
 # Service Registration & Invocation
 
 ## 1. Overview

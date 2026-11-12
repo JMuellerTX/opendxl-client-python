@@ -1,5 +1,3 @@
-Ich habe ausreichende, fundierte Details aus dem Dokumentationsindex, den Funktionen und den Beispieldateien gesammelt. Lassen Sie mich nun die Dokumentation schreiben.
-
 # Dokumentation & Beispiele — opendxl-client-python
 
 ## 1. Übersicht

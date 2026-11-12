@@ -35,7 +35,6 @@ Bietet Informationen zu den Kernzielen, Benutzerrollen und den Systemgrenzen des
 ```json
 {
   "business_value": "Enables secure, location-unaware communication between security applications and the DXL fabric. It simplifies the integration of Python-based applications with enterprise security infrastructure by handling complex MQTT connections, TLS security, and client provisioning workflows.",
-  "confidence_score": 9.5,
   "external_systems": [
     {
       "description": "The central message broker for the DXL fabric, handling message routing, topic authorization, and service discovery.",
@@ -239,7 +238,6 @@ Bietet Informationen zur hochstufigen Domänenaufteilung, zu Modulbeziehungen un
       ]
     }
   ],
-  "confidence_score": 9.5,
   "domain_modules": [
     {
       "code_paths": [

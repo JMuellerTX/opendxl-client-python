@@ -1,5 +1,3 @@
-I have enough grounded detail to write the documentation. Let me compose it now based on the verified source excerpts and line numbers.
-
 # Client Configuration & Identity
 
 ## 1. Overview

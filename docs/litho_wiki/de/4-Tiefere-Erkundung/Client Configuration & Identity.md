@@ -1,5 +1,3 @@
-Ich habe genügend fundierte Details, um die Dokumentation zu verfassen. Ich werde sie nun auf Basis der verifizierten Quelltextauszüge und Zeilennummern erstellen.
-
 # Client-Konfiguration & Identität
 
 ## 1. Übersicht

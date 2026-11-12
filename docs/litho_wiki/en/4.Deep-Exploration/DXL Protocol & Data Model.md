@@ -1,5 +1,3 @@
-I have gathered sufficient detail from the source files. Let me write the documentation based on the grounded source code context and the verbatim excerpts I've read.
-
 # DXL Protocol & Data Model
 
 ## 1. Overview
