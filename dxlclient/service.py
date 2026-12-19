@@ -349,6 +349,8 @@ class _ServiceRegistrationHandler(_BaseObject):
         self.request_callbacks = _RequestCallbackManager()
         self.deleted = False
         self.ttl_timer = None
+        self._timer_active = False
+        self._timer_lock = RLock()
         self.register_time = 0
         self.ttl = service.ttl
         self.lock = RLock()
@@ -493,8 +495,11 @@ class _ServiceRegistrationHandler(_BaseObject):
                         logger.error(
                             "Error sending unregister service event for %s (%s): %s",
                             self.service_type, self.instance_id, ex)
-                    if self.ttl_timer:
-                        self.ttl_timer.cancel()
+                    with self._timer_lock:
+                        self._timer_active = False
+                        if self.ttl_timer:
+                            self.ttl_timer.cancel()
+                            self.ttl_timer = None
                 else:
                     delay = self.ttl * 60
                     try:
@@ -508,12 +513,22 @@ class _ServiceRegistrationHandler(_BaseObject):
                         logger.error(
                             "Error registering service %s (%s), retrying in %d seconds: %s",
                             self.service_type, self.instance_id, delay, ex)
-                    self.ttl_timer = Timer(delay, self._timer_callback)
-                    self.ttl_timer.daemon = True
-                    self.ttl_timer.start()
+                    # Re-check lifecycle state after the network request so a
+                    # concurrent stop_timer()/remove_service()/on_disconnect()
+                    # cannot be undone by scheduling a zombie timer.
+                    with self._timer_lock:
+                        if self._timer_active and not self.deleted and self.client and self.client.connected:
+                            self.ttl_timer = Timer(delay, self._timer_callback)
+                            self.ttl_timer.daemon = True
+                            self.ttl_timer.start()
+                        else:
+                            self.ttl_timer = None
         else:
-            if self.ttl_timer:
-                self.ttl_timer.cancel()
+            with self._timer_lock:
+                self._timer_active = False
+                if self.ttl_timer:
+                    self.ttl_timer.cancel()
+                    self.ttl_timer = None
 
     def start_timer(self):
         """
@@ -525,9 +540,11 @@ class _ServiceRegistrationHandler(_BaseObject):
             raise DxlException("Client not defined")
 
         if self.client.connected and not self.deleted:
-            self.ttl_timer = Timer(0, self._timer_callback)
-            self.ttl_timer.daemon = True
-            self.ttl_timer.start()
+            with self._timer_lock:
+                self._timer_active = True
+                self.ttl_timer = Timer(0, self._timer_callback)
+                self.ttl_timer.daemon = True
+                self.ttl_timer.start()
 
     def stop_timer(self):
         """
@@ -535,9 +552,11 @@ class _ServiceRegistrationHandler(_BaseObject):
 
         :return: None.
         """
-        if self.ttl_timer:
-            self.ttl_timer.cancel()
-            self.ttl_timer = None
+        with self._timer_lock:
+            self._timer_active = False
+            if self.ttl_timer:
+                self.ttl_timer.cancel()
+                self.ttl_timer = None
 
     def json_register_service(self):  # instanceId or service guid?
         """

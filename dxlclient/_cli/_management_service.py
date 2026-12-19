@@ -70,7 +70,8 @@ class ManagementService(object):
         """
         self._host = host
         self._port = port
-        self._base_url = "https://{}:{}/remote".format(host, port)
+        url_host = "[{}]".format(host) if ":" in host and not host.startswith("[") else host
+        self._base_url = "https://{}:{}/remote".format(url_host, port)
         self._port = port
         self._auth = HTTPBasicAuth(username, password)
         self._session = requests.Session()
