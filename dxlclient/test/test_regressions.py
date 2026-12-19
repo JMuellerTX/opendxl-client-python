@@ -242,6 +242,32 @@ class RequestManagerRegressionTest(unittest.TestCase):
 
         self.assertLess(elapsed, 2.0)
 
+    def test_concurrent_async_callback_registration_and_removal(self):
+        client = MockDxlClient()
+        request_manager = RequestManager(client)
+        errors = []
+
+        def worker(worker_id):
+            try:
+                for i in range(200):
+                    req = Request(destination_topic="/test/service")
+                    req._message_id = "msg-{}-{}".format(worker_id, i)
+                    request_manager.register_async_callback(req, MockResponseCallback())
+                    request_manager.unregister_async_callback(req.message_id)
+                    request_manager.unregister_async_callback(req.message_id)
+                    request_manager._get_async_callback_count()
+            except Exception as ex:  # pylint: disable=broad-except
+                errors.append(ex)
+
+        threads = [threading.Thread(target=worker, args=(idx,)) for idx in range(4)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(10)
+
+        self.assertEqual([], errors)
+        self.assertEqual(0, request_manager._get_async_callback_count())
+
 
 class SaveToFileTest(unittest.TestCase):
 
@@ -434,6 +460,19 @@ class ClientConfigRegressionTest(unittest.TestCase):
         self.assertEqual("{guid};8883;broker.example;2001:db8::10",
                          broker._to_broker_string())
 
+    def test_ipv6_proxy_address_validation_and_management_url(self):
+        from dxlclient.client_config import _validate_proxy_address
+        from dxlclient._cli._management_service import ManagementService
+
+        _validate_proxy_address("::1")
+        _validate_proxy_address("[::1]")
+        _validate_proxy_address("127.0.0.1")
+
+        svc = ManagementService("::1", 8443, "admin", "secret", verify=True)
+        self.assertEqual("https://[::1]:8443/remote", svc._base_url)
+        svc_bracketed = ManagementService("[::1]", 8443, "admin", "secret", verify=True)
+        self.assertEqual("https://[::1]:8443/remote", svc_bracketed._base_url)
+
 
 class CsrKeyOptionsTest(unittest.TestCase):
     """
@@ -497,6 +536,7 @@ class ServiceRegistrationRetryTest(unittest.TestCase):
         client, handler = self._create_handler(
             WaitTimeoutException("timeout"))
         try:
+            handler._timer_active = True
             handler._timer_callback()
 
             self.assertTrue(client.sync_request.called)
@@ -514,11 +554,32 @@ class ServiceRegistrationRetryTest(unittest.TestCase):
         client, handler = self._create_handler(
             lambda req, timeout: Response(request))
         try:
+            handler._timer_active = True
             handler._timer_callback()
 
             self.assertIsNotNone(handler.ttl_timer)
             self.assertAlmostEqual(handler.ttl * 60, handler.ttl_timer.interval)
             self.assertGreater(handler.get_register_time(), 0)
+        finally:
+            handler.stop_timer()
+            handler.destroy(unregister=False)
+
+    def test_timer_is_not_rescheduled_after_stop_during_request(self):
+        request = Request("/mcafee/service/dxl/svcregistry/register")
+        handler_ref = []
+
+        def stop_during_request(req, timeout):
+            handler_ref[0].stop_timer()
+            return Response(request)
+
+        _, handler = self._create_handler(stop_during_request)
+        handler_ref.append(handler)
+        try:
+            handler._timer_active = True
+            handler._timer_callback()
+
+            self.assertIsNone(handler.ttl_timer)
+            self.assertFalse(handler._timer_active)
         finally:
             handler.stop_timer()
             handler.destroy(unregister=False)

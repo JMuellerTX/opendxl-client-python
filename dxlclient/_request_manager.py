@@ -35,6 +35,8 @@ class RequestManager(ResponseCallback):
         """Constructor"""
         super(RequestManager, self).__init__()
 
+        # Lock guarding callback_map for concurrent async_request/on_response calls
+        self.callback_map_lock = threading.RLock()
         # Map containing {@link ResponseCallback} instances associated with the
         # identifier of the request message that they are waiting for a response
         # to. This map is used for asynchronous requests.
@@ -174,7 +176,8 @@ class RequestManager(ResponseCallback):
         :param response_callback: The callback to invoke when the response to request is received.
         :return: None
         """
-        self.callback_map[request.message_id] = response_callback
+        with self.callback_map_lock:
+            self.callback_map[request.message_id] = response_callback
 
     def unregister_async_callback(self, message_id):
         """
@@ -182,19 +185,16 @@ class RequestManager(ResponseCallback):
         :param message_id: The identifier for the request
         :return: The response callback or None, if not available
         """
-        if message_id in self.callback_map:
-            response_callback = self.callback_map[message_id]
-            del self.callback_map[message_id]
-        else:
-            response_callback = None
-        return response_callback
+        with self.callback_map_lock:
+            return self.callback_map.pop(message_id, None)
 
     def _get_async_callback_count(self):
         """
         Returns the count of async callbacks that are waiting for a response
         :return: The count of async callbacks that are waiting for a response
         """
-        return len(self.callback_map)
+        with self.callback_map_lock:
+            return len(self.callback_map)
 
     def wait_for_response(self, request, wait):
         """

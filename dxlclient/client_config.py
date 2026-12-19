@@ -68,12 +68,13 @@ def _get_brokers(broker_list_json):
 
 def _validate_proxy_address(address):
     """
-    Validates HTTP proxy address
+    Validates HTTP proxy address (IPv4, IPv6, or hostname)
     :param address: HTTP proxy address
     """
     try:
-        socket.gethostbyname(address)
-    except socket.gaierror as proxy_address_error:
+        clean_address = address.strip("[]") if isinstance(address, str) else address
+        socket.getaddrinfo(clean_address, None)
+    except (socket.gaierror, TypeError) as proxy_address_error:
         raise InvalidProxyConfigurationError("Proxy address is not valid: " + str(proxy_address_error))
 
 
