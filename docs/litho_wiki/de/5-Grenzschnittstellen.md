@@ -29,49 +29,53 @@ python -m dxlclient --silent
 python -m dxlclient <subcommand> [args]
 ```
 
-### python -m dxlclient config
+### python -m dxlclient generatecsr
 
-**Beschreibung**: Verwalten der Konfigurationsdateien des DXL-Clients. Ermöglicht das Erstellen, Aktualisieren und Validieren von Konfigurationsdateien, die Zertifikatspfade und Broker-Listen enthalten.
+**Beschreibung**: Erzeugt einen privaten Schlüssel und einen Certificate Signing Request (CSR) für ein DXL-Client-Zertifikat (unterstützt `--key-type rsa|ec`, `--key-bits 2048|3072|4096`, `--key-curve` und `--san`).
+
+**Quelldatei**: [`dxlclient/_cli/_cli_subcommands.py`](../../../dxlclient/_cli/_cli_subcommands.py)
+
+**Verwendungsbeispiel**:
+
+```bash
+python -m dxlclient generatecsr <config_dir> <common_or_csr_file_name> --key-type rsa --key-bits 3072
+```
+
+### python -m dxlclient provisionconfig
+
+**Beschreibung**: Erzeugt einen CSR (oder nutzt einen vorhandenen), lässt das Client-Zertifikat von ePO oder der OpenDXL Console signieren, lädt CA-Kette und Broker-Liste herunter und schreibt `dxlclient.config`.
 
 **Quelldatei**: [`dxlclient/_cli/_cli_subcommands.py`](../../../dxlclient/_cli/_cli_subcommands.py)
 
 **Optionen**:
 
-- `--config-file, -c`(string): erforderlich – Pfad zur Konfigurationsdatei des DXL-Clients.
+- `-u, --user` (string): Benutzername für den Management-Server
+- `-p, --password` (string): Passwort für den Management-Server
+- `-t, --port` (int): Port des Management-Servers (Standard: `8443`)
+- `-e, --truststore` (file): CA-Zertifikatsdatei zur Prüfung des Management-Servers (schaltet `VERIFY_X509_STRICT` für die Orion-CA unter Python 3.13+ ab)
+- `--insecure` (flag): Deaktiviert die TLS-Prüfung gegen den Management-Server (nicht mit `-e` kombinierbar)
 
-**Beispiele für die Verwendung**:
+**Verwendungsbeispiel**:
 
 ```bash
-python -m dxlclient config create --config-file dxlclient.config
+python -m dxlclient provisionconfig <config_dir> <host_name> <common_or_csr_file_name> -u <user> -p <password> -t 8443 -e <ca_file>
 ```
 
-```bash
-python -m dxlclient config update --config-file dxlclient.config
-```
+### python -m dxlclient updateconfig
 
-### python -m dxlclient cert
-
-**Beschreibung**: Erstellen und Verwalten von Client-Zertifikaten für den DXL-Zugriff. Unterstützt das Erstellen selbstsignierter Zertifikate oder das Anfordern signierter Zertifikate von ePO/OpenDXL.
+**Beschreibung**: Aktualisiert CA-Bundle und Broker-Liste in einer vorhandenen `dxlclient.config` über ePO oder die OpenDXL Console.
 
 **Quelldatei**: [`dxlclient/_cli/_cli_subcommands.py`](../../../dxlclient/_cli/_cli_subcommands.py)
 
-**Optionen**:
-
-- `--config-file, -c`(string): erforderlich – Pfad zur DXL-Client-Konfigurationsdatei.
-
-**Beispiele für die Verwendung**:
+**Verwendungsbeispiel**:
 
 ```bash
-python -m dxlclient cert create --config-file dxlclient.config
-```
-
-```bash
-python -m dxlclient cert request --config-file dxlclient.config
+python -m dxlclient updateconfig <config_dir> <host_name> -u <user> -p <password> -t 8443 -e <ca_file>
 ```
 
 ## API-Schnittstellen
 
-### MQTT tcp://<broker_hostname>:<broker_port>
+### MQTT ssl://<broker_hostname>:<broker_port>
 
 **Beschreibung**: MQTT-Verbindung zum DXL Broker zum Veröffentlichen und Abonnieren von Events und Diensten. Der Client authentifiziert sich mit einem Client-Zertifikat und einem privaten Schlüssel und validiert den Broker mit einem CA-Bundle.
 
@@ -95,40 +99,39 @@ python -m dxlclient cert request --config-file dxlclient.config
 
 **Authentifizierung**: TLS-Client-Zertifikat (mTLS)
 
-### HTTPS https://<epo_server>/api/...
+### HTTPS https://<epo_server>:<port>/remote/...
 
-**Beschreibung**: HTTPS-REST-API-Interaktion mit dem ePO-Server für die Client-Provisionierung, die Zertifikatssignierung und die Abrufung der Broker-Liste in On-Premises-Deployments.
-
-**Quelldatei**: [`dxlclient/_cli/_management_service.py`](../../../dxlclient/_cli/_management_service.py)
-
-**Anfrageformat**: JSON
-
-**Antwortformat**: JSON
-
-**Authentifizierung**: API-Key oder Session-Token
-
-### HTTPS https://<opendxl_console>/api/...
-
-**Beschreibung**: HTTPS-REST-API-Interaktion mit der OpenDXL-Konsole für die Client-Provisionierung in Cloud- oder Open-Source-Deployments.
+**Beschreibung**: HTTPS-Remote-API-Interaktion mit dem ePO-Server für die Client-Provisionierung, Zertifikatssignierung und den Abruf der Broker-Liste in On-Premises-Deployments.
 
 **Quelldatei**: [`dxlclient/_cli/_management_service.py`](../../../dxlclient/_cli/_management_service.py)
 
-**Anfrageformat**: JSON
+**Anfrageformat**: Form- / Query-Parameter über HTTPS
 
-**Antwortformat**: JSON
+**Antwortformat**: JSON / Klartext (von ePO mit `OK:` eingeleitet)
 
-**Authentifizierung**: API-Key oder Session-Token
+**Authentifizierung**: HTTP Basic Authentication
+
+### HTTPS https://<opendxl_console>:<port>/remote/...
+
+**Beschreibung**: HTTPS-Remote-API-Interaktion mit der OpenDXL Console für die Client-Provisionierung in Open-Source-Deployments.
+
+**Quelldatei**: [`dxlclient/_cli/_management_service.py`](../../../dxlclient/_cli/_management_service.py)
+
+**Anfrageformat**: Form- / Query-Parameter über HTTPS
+
+**Antwortformat**: JSON / Klartext
+
+**Authentifizierung**: HTTP Basic Authentication
 
 ## Integrationsvorschläge
 
-<!-- UNUEBERSETZT: Inline-Code veraendert (fehlt [], neu ['DxlClientConfig', 'DxlClient']) -->
-### Library Integration
+### Bibliotheksintegration
 
-Integrate the DXL client library into Python applications by creating a DxlClientConfig object and instantiating a DxlClient. The configuration can be loaded from a file or constructed programmatically.
+Integrieren Sie die DXL-Client-Bibliothek in Python-Anwendungen, indem Sie ein `DxlClientConfig`-Objekt erstellen und einen `DxlClient` instanziieren. Die Konfiguration kann aus einer Datei geladen oder programmatisch aufgebaut werden.
 
-**Example Code**:
+**Beispielcode**:
 
-```
+```python
 from dxlclient.client import DxlClient
 from dxlclient.client_config import DxlClientConfig
 
@@ -146,14 +149,14 @@ client.connect()
 
 ### CLI-Automatisierung
 
-Verwenden Sie das CLI-Tool für Client-Provisionierungs-Workflows, einschließlich der Zertifikatserstellung und der Konfigurationsverwaltung. Die CLI unterstützt verschiedene Provisionierungsmethoden, darunter ePO, OpenDXL und externe CAs.
+Verwenden Sie das CLI-Tool für Client-Provisionierungs-Workflows, einschließlich CSR-Erstellung, Zertifikatsprovisionierung und Aktualisierung der Broker-Liste gegen ePO oder die OpenDXL Console.
 
 **Beispielcode**:
 
-```
-python -m dxlclient config create --config-file dxlclient.config
-python -m dxlclient cert create --config-file dxlclient.config
-python -m dxlclient cert request --config-file dxlclient.config
+```bash
+python -m dxlclient generatecsr <config_dir> <common_or_csr_file_name> --key-bits 3072
+python -m dxlclient provisionconfig <config_dir> <host_name> <common_or_csr_file_name> -u <user> -p <password> -t 8443 -e <ca_file>
+python -m dxlclient updateconfig <config_dir> <host_name> -u <user> -p <password> -t 8443 -e <ca_file>
 ```
 
 **Best Practices**:
@@ -168,12 +171,12 @@ Konfigurieren Sie den DXL-Client für eine sichere MQTT-Kommunikation mit dem DX
 
 **Beispielcode**:
 
-```
+```python
 config = DxlClientConfig(
-    broker_ca_bundle='ca_bundle.pem',
-    cert_file='client_cert.pem',
-    private_key='client_key.pem',
-    brokers=[Broker('broker1', 8883, 'broker.example.com', '10.0.0.1')]
+    broker_ca_bundle='ca-bundle.crt',
+    cert_file='client.crt',
+    private_key='client.key',
+    brokers=[Broker(host_name='broker.example.com', unique_id='broker1', ip_address='10.0.0.1', port=8883)]
 )
 ```
 
@@ -183,8 +186,3 @@ config = DxlClientConfig(
 - Rotieren Sie Zertifikate regelmäßig
 - Überwachen Sie die Verbindungsqualität und Reconnection-Events
 - Nutzen Sie die integrierte Reconnection-Logik für resiliente Deployments
-
-
----
-
-**Analyse-Vertrauenswürdigkeit**: 9,2/10

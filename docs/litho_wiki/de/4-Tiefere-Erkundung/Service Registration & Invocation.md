@@ -128,20 +128,19 @@ Der Service-Aufruf ist das Request/Response-Pendant zur Registrierung. Wie im Do
 
 Der Aufruf stützt sich auf das Submodul **Request Lifecycle Management** ([`dxlclient/_request_manager.py`](../../../../dxlclient/_request_manager.py)) für `sync_request` / `async_request` / `wait_for_response` sowie auf das Submodul **Message Dispatching** ([`dxlclient/_callback_manager.py`](../../../../dxlclient/_callback_manager.py)) für die Weiterleitung eingehender Anfragen an die registrierten `RequestCallback`-Instanzen.
 
-<!-- UNUEBERSETZT: Inline-Code veraendert (fehlt ['Message', 'Request', 'ErrorResponse'], neu [' — stellt die Nachrichtentypen ', ', ', ', ']) -->
-## 6. Re-registration and TTL
+## 6. Neuregistrierung und TTL
 
-The `_ServiceRegistrationHandler` uses a `Timer` thread (`self.ttl_timer`) to periodically send re-registration requests based on the configured TTL. The `ServiceRegistrationInfo` defaults to a TTL of `60` minutes with a lower limit of `10` minutes, and the handler maintains a `ttl_grace_period` of `10` minutes. This keeps the service alive on the fabric; when the handler is destroyed, it removes all registered callbacks from the request-callback manager and triggers the service's `_destroy` to ensure proper cleanup and unregistration.
+Der `_ServiceRegistrationHandler` nutzt einen `Timer`-Thread (`self.ttl_timer`), um basierend auf der konfigurierten TTL regelmäßig Neuregistrierungs-Anfragen zu senden. `ServiceRegistrationInfo` verwendet standardmäßig eine TTL von `60` Minuten mit einer Untergrenze von `10` Minuten, und der Handler hält eine `ttl_grace_period` von `10` Minuten vor. So bleibt der Dienst in der Fabric aktiv; beim Zerstören des Handlers werden alle registrierten Callbacks aus dem Request-Callback-Manager entfernt und `_destroy` des Dienstes für eine saubere Bereinigung und Abmeldung ausgelöst.
 
-## 7. Dependencies
+## 7. Abhängigkeiten
 
-- **[`dxlclient/_callback_manager.py`](../../../../dxlclient/_callback_manager.py)** — provides `_RequestCallbackManager`, used by `_ServiceRegistrationHandler` to route incoming requests to callbacks.
-- **[`dxlclient/_uuid_generator.py`](../../../../dxlclient/_uuid_generator.py)** — provides `UuidGenerator.generate_id_as_string()` for the unique `service_id`.
-- **[`dxlclient/callbacks.py`](../../../../dxlclient/callbacks.py)** — provides the `RequestCallback` base class.
-- **[`dxlclient/message.py`](../../../../dxlclient/message.py)** — provides `Message`, `Request`, and `ErrorResponse` message types.
-- **[`dxlclient/exceptions.py`](../../../../dxlclient/exceptions.py)** — provides `DxlException`.
-- **[`dxlclient/client.py`](../../../../dxlclient/client.py)** — provides `DxlClient` methods `register_service_sync`, `unregister_service_async`, `send_event`, `send_response`, and `sync_request`.
-- **[`dxlclient/__init__.py`](../../../../dxlclient/__init__.py)** — provides `_BaseObject` (and the `_ObjectTracker` singleton).
+- **[`dxlclient/_callback_manager.py`](../../../../dxlclient/_callback_manager.py)** — stellt `_RequestCallbackManager` bereit, der vom `_ServiceRegistrationHandler` zum Weiterleiten eingehender Anfragen an Callbacks genutzt wird.
+- **[`dxlclient/_uuid_generator.py`](../../../../dxlclient/_uuid_generator.py)** — stellt `UuidGenerator.generate_id_as_string()` für die eindeutige `service_id` bereit.
+- **[`dxlclient/callbacks.py`](../../../../dxlclient/callbacks.py)** — stellt die Basisklasse `RequestCallback` bereit.
+- **[`dxlclient/message.py`](../../../../dxlclient/message.py)** — stellt die Nachrichtentypen `Message`, `Request` und `ErrorResponse` bereit.
+- **[`dxlclient/exceptions.py`](../../../../dxlclient/exceptions.py)** — stellt `DxlException` bereit.
+- **[`dxlclient/client.py`](../../../../dxlclient/client.py)** — stellt die `DxlClient`-Methoden `register_service_sync`, `unregister_service_async`, `send_event`, `send_response` und `sync_request` bereit.
+- **[`dxlclient/__init__.py`](../../../../dxlclient/__init__.py)** — stellt `_BaseObject` (und das Singleton `_ObjectTracker`) bereit.
 
 ## 8. Sequence Diagram
 

@@ -612,7 +612,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file configures the Sphinx documentation generator for the project. It sets up the project metadata, such as the name 'OpenDXL Python SDK' and copyright holder 'Musarubra US LLC'. It dynamically imports the 'dxlclient' module to retrieve the current product version for the documentation release. It also configures the HTML theme and enables the autodoc extension to automatically generate documentation from code docstrings.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\conf.py",
+          "file_path": "docs/conf.py",
           "importance_score": 0.4,
           "interfaces": [],
           "name": "conf.py",
@@ -629,7 +629,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "config",
           "dependencies": [],
           "detailed_description": "This file provides configuration settings for the Docutils library, which is used by Sphinx for parsing reStructuredText. It explicitly disables the 'smart_quotes' feature in the parsers section to ensure that quotation marks in the documentation are rendered as straight quotes rather than typographic smart quotes.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\docutils.conf",
+          "file_path": "docs/docutils.conf",
           "importance_score": 0.2,
           "interfaces": [],
           "name": "docutils.conf",
@@ -647,7 +647,7 @@ Code analysis results from preprocessing phase, including definitions of functio
         "docutils.conf"
       ],
       "name": "docs",
-      "path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs",
+      "path": "docs",
       "purpose": "docs",
       "subdirectory_count": 1,
       "summary": "This directory contains the Sphinx documentation build configuration for the OpenDXL Python SDK. It defines how the documentation is generated, including project metadata, versioning, and HTML output settings."
@@ -668,7 +668,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This HTML file serves as the landing page for the DXL Python SDK documentation. It outlines the three main subdirectories (doc, lib, sample) and provides a direct link to the generated Sphinx documentation index. It establishes the context for users exploring the SDK's capabilities.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\README.html",
+          "file_path": "docs/sdk/README.html",
           "importance_score": 0.8,
           "interfaces": [],
           "name": "README.html",
@@ -693,7 +693,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This ReStructuredText file details the advanced usage of the 'provisionconfig' CLI operation. It covers adding subject attributes to CSRs, encrypting private keys with passphrases, and using custom ports or file names. It also explains the 'generatecsr' operation for decoupling CSR creation from certificate signing.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\advancedcliprovisioning.rst",
+          "file_path": "docs/sdk/advancedcliprovisioning.rst",
           "importance_score": 0.75,
           "interfaces": [],
           "name": "advancedcliprovisioning.rst",
@@ -727,7 +727,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file describes a sample where event subscriber and publisher logic are split into two separate Python scripts. It illustrates how to run these scripts concurrently to demonstrate asynchronous event communication over the DXL fabric. It includes code snippets for registering EventCallbacks and sending Event messages.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\advancedeventsexample.rst",
+          "file_path": "docs/sdk/advancedeventsexample.rst",
           "importance_score": 0.7,
           "interfaces": [],
           "name": "advancedeventsexample.rst",
@@ -760,7 +760,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file details a sample where service provider and invoker logic are separated into distinct scripts. It demonstrates both synchronous and asynchronous request/response patterns. It includes code for registering services with 'ServiceRegistrationInfo' and handling requests with 'RequestCallback'.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\advancedserviceexample.rst",
+          "file_path": "docs/sdk/advancedserviceexample.rst",
           "importance_score": 0.7,
           "interfaces": [],
           "name": "advancedserviceexample.rst",
@@ -776,7 +776,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file provides a conceptual understanding of the DXL system. It defines Brokers as message routers that can be bridged for scalability and Clients as entities that connect to Brokers via TLS with mutual authentication. It establishes the foundational concepts for the SDK.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\architecture.rst",
+          "file_path": "docs/sdk/architecture.rst",
           "importance_score": 0.6,
           "interfaces": [],
           "name": "architecture.rst",
@@ -801,7 +801,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file explains the 'provisionconfig' CLI command used to generate the necessary artifacts (certificates, keys, config) for a DXL client to connect to the fabric. It details the parameters for specifying the output directory, server host, and client Common Name. It also covers credential input methods.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\basiccliprovisioning.rst",
+          "file_path": "docs/sdk/basiccliprovisioning.rst",
           "importance_score": 0.8,
           "interfaces": [],
           "name": "basiccliprovisioning.rst",
@@ -826,7 +826,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file describes a simple sample where a single script registers an event callback and then publishes a series of events to that topic. It demonstrates the use of 'EventCallback' and 'DxlClient.send_event'. It includes code snippets showing the callback implementation and the event sending loop.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\basiceventsexample.rst",
+          "file_path": "docs/sdk/basiceventsexample.rst",
           "importance_score": 0.7,
           "interfaces": [],
           "name": "basiceventsexample.rst",
@@ -851,7 +851,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file describes a simple sample where a single script registers a service and then invokes it synchronously. It demonstrates the use of 'RequestCallback', 'ServiceRegistrationInfo', and 'DxlClient.sync_request'. It includes code snippets for the provider and invoker logic.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\basicserviceexample.rst",
+          "file_path": "docs/sdk/basicserviceexample.rst",
           "importance_score": 0.7,
           "interfaces": [],
           "name": "basicserviceexample.rst",
@@ -867,7 +867,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file provides detailed instructions for manually generating PKI artifacts required for DXL clients. It covers installing OpenSSL, creating a CA, generating client private keys and CSRs, and signing the CSRs. It explains how these files map to the SDK's configuration parameters.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\certcreation.rst",
+          "file_path": "docs/sdk/certcreation.rst",
           "importance_score": 0.75,
           "interfaces": [],
           "name": "certcreation.rst",
@@ -884,7 +884,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file explains how to obtain the broker certificate bundle from ePO. It guides users through the ePO UI to export 'brokercerts.crt'. It explains that this file is used for mutual authentication when connecting to the fabric.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\epobrokercertsexport.rst",
+          "file_path": "docs/sdk/epobrokercertsexport.rst",
           "importance_score": 0.6,
           "interfaces": [],
           "name": "epobrokercertsexport.rst",
@@ -899,7 +899,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file explains how to obtain the list of available brokers from ePO. It guides users through the ePO UI to export 'brokerlist.properties'. It explains that this file's contents are used to configure the client's broker list.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\epobrokerlistexport.rst",
+          "file_path": "docs/sdk/epobrokerlistexport.rst",
           "importance_score": 0.6,
           "interfaces": [],
           "name": "epobrokerlistexport.rst",
@@ -923,7 +923,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file explains the prerequisite step of importing a CA into ePO before provisioning clients. It guides users through the ePO UI to import the 'ca.crt' file. It notes that this process propagates the CA to the brokers.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\epocaimport.rst",
+          "file_path": "docs/sdk/epocaimport.rst",
           "importance_score": 0.6,
           "interfaces": [],
           "name": "epocaimport.rst",
@@ -955,7 +955,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file details the steps to create an external CA, generate client key-pairs, and export broker information from ePO. It specifically guides the user on populating the 'dxlclient.config' file with the correct certificate paths and broker lists for external CA scenarios.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\epoexternalcertissuance.rst",
+          "file_path": "docs/sdk/epoexternalcertissuance.rst",
           "importance_score": 0.7,
           "interfaces": [],
           "name": "epoexternalcertissuance.rst",
@@ -971,7 +971,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file explains the fundamental characteristics of the DXL messaging framework. It highlights the benefits of persistent bi-directional connections for firewall traversal and near real-time communication. It also distinguishes between service-based (request/response) and event-based (publish/subscribe) communication models.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\features.rst",
+          "file_path": "docs/sdk/features.rst",
           "importance_score": 0.8,
           "interfaces": [],
           "name": "features.rst",
@@ -1004,7 +1004,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file serves as the table of contents for the Sphinx documentation. It structures the content into sections for Introduction, Installation, Provisioning, Python API, Samples, Authorization, and Certificates. It uses toctree directives to link to all other .rst files in the directory.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\index.rst",
+          "file_path": "docs/sdk/index.rst",
           "importance_score": 0.9,
           "interfaces": [],
           "name": "index.rst",
@@ -1020,7 +1020,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file lists the prerequisites for using the SDK, such as DXL Brokers 3.0.1+, Python 3.7+, and OpenSSL 1.0.1+. It provides commands for installing the SDK via pip or setup.py. It also includes a specific check for the OpenSSL version used by Python to ensure TLS 1.2 support.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\installation.rst",
+          "file_path": "docs/sdk/installation.rst",
           "importance_score": 0.85,
           "interfaces": [],
           "name": "installation.rst",
@@ -1036,7 +1036,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file categorizes DXL interactions into Consumers (Event subscribers, Service invokers) and Providers (Event publishers, Service providers). It provides use cases for each type, such as orchestration for event subscribers and data collection for service invokers. It also distinguishes between native and wrapped services.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\integrationtypes.rst",
+          "file_path": "docs/sdk/integrationtypes.rst",
           "importance_score": 0.75,
           "interfaces": [],
           "name": "integrationtypes.rst",
@@ -1069,7 +1069,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file documents the 'search_example.py' script. It explains the multi-step process of creating a MAR search, starting it, polling for status, and retrieving results. It includes code snippets showing how to construct DXL Request messages with JSON payloads for the MAR API.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\marsearchexample.rst",
+          "file_path": "docs/sdk/marsearchexample.rst",
           "importance_score": 0.7,
           "interfaces": [],
           "name": "marsearchexample.rst",
@@ -1094,7 +1094,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file guides the user through the ePO interface to modify the 'Active Response Server API' authorization group. It explains how to restrict send certificates to allow specific clients to query the MAR service.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\marsendauth.rst",
+          "file_path": "docs/sdk/marsendauth.rst",
           "importance_score": 0.65,
           "interfaces": [],
           "name": "marsendauth.rst",
@@ -1110,7 +1110,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file points to the OpenDXL Broker Management Console's 'Generate Client Configuration' page. It notes that this method uses the OpenDXL Broker's CA and is not compatible with ePO-managed environments.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\openconsoleprovisioning.rst",
+          "file_path": "docs/sdk/openconsoleprovisioning.rst",
           "importance_score": 0.5,
           "interfaces": [],
           "name": "openconsoleprovisioning.rst",
@@ -1125,7 +1125,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file introduces the concept of an adaptive security system where products share information in real-time. It defines DXL as the messaging framework that enables this context sharing and treats products as services.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\overview.rst",
+          "file_path": "docs/sdk/overview.rst",
           "importance_score": 0.7,
           "interfaces": [],
           "name": "overview.rst",
@@ -1158,7 +1158,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file summarizes the provisioning requirements for a DXL client, which include certificate information and broker details. It lists the available provisioning options and their compatibility with different environments (ePO vs OpenDXL).",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\provisioningoverview.rst",
+          "file_path": "docs/sdk/provisioningoverview.rst",
           "importance_score": 0.8,
           "interfaces": [],
           "name": "provisioningoverview.rst",
@@ -1191,7 +1191,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file instructs users to complete installation and provisioning before running samples. It highlights that the 'dxlclient.config' file in the 'sample' directory must be populated, and suggests using the CLI provisioning output location for this file.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\sampleconfig.rst",
+          "file_path": "docs/sdk/sampleconfig.rst",
           "importance_score": 0.6,
           "interfaces": [],
           "name": "sampleconfig.rst",
@@ -1223,7 +1223,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file provides a complete example of creating a service wrapper that delegates to the OpenWeatherMap API. It shows the code for the service wrapper (registering a callback) and the service invoker (sending a synchronous request).",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\servicewrapperexample.rst",
+          "file_path": "docs/sdk/servicewrapperexample.rst",
           "importance_score": 0.75,
           "interfaces": [],
           "name": "servicewrapperexample.rst",
@@ -1256,7 +1256,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file documents a sample that queries TIE for file reputation. It explains the request payload structure, which includes agent GUID and hash values. It interprets the response, specifically the 'trustLevel' attribute to determine if a file is known good or bad.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\tiefilerepexample.rst",
+          "file_path": "docs/sdk/tiefilerepexample.rst",
           "importance_score": 0.75,
           "interfaces": [],
           "name": "tiefilerepexample.rst",
@@ -1272,7 +1272,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file provides a step-by-step guide for creating topic authorization groups in the ePO server settings. It explains how to group related topics together to simplify the management of access controls for DXL services.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\topicauthgroupcreation.rst",
+          "file_path": "docs/sdk/topicauthgroupcreation.rst",
           "importance_score": 0.6,
           "interfaces": [],
           "name": "topicauthgroupcreation.rst",
@@ -1288,7 +1288,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file details the procedure for restricting which clients can send or receive messages on specific topics using certificates. It covers the import of Certificate Authorities (CAs) and the configuration of send/receive restrictions for topic groups.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\topicauthgrouprestrictions.rst",
+          "file_path": "docs/sdk/topicauthgrouprestrictions.rst",
           "importance_score": 0.7,
           "interfaces": [],
           "name": "topicauthgrouprestrictions.rst",
@@ -1304,7 +1304,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file introduces the concept of DXL topic authorization, explaining how it restricts which clients can send and receive messages on particular topics. It lists examples such as restricting service providers and service consumers, and mentions the use of certificates for client identification.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\topicauthoverview.rst",
+          "file_path": "docs/sdk/topicauthoverview.rst",
           "importance_score": 0.8,
           "interfaces": [],
           "name": "topicauthoverview.rst",
@@ -1320,7 +1320,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "doc",
           "dependencies": [],
           "detailed_description": "This file explains how to use the 'dxlclient updateconfig' command to retrieve the latest CA certificate bundle and broker information from a management server. It covers command line options for specifying credentials, ports, and CA certificates.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk\\updatingconfigfromcli.rst",
+          "file_path": "docs/sdk/updatingconfigfromcli.rst",
           "importance_score": 0.7,
           "interfaces": [],
           "name": "updatingconfigfromcli.rst",
@@ -1342,7 +1342,7 @@ Code analysis results from preprocessing phase, including definitions of functio
         "features.rst"
       ],
       "name": "sdk",
-      "path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\docs\\sdk",
+      "path": "docs/sdk",
       "purpose": "other",
       "subdirectory_count": 0,
       "summary": "This directory contains the Sphinx-based documentation for the Data Exchange Layer (DXL) Python SDK, providing comprehensive guides on installation, client provisioning, and integration with security services like Threat Intelligence Exchange and McAfee Active Response. It serves as the primary reference for developers to understand the DXL architecture, manage PKI certificates, and implement event-driven or service-based communication patterns."
@@ -1379,7 +1379,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file acts as the entry point for the dxlclient package, re-exporting key classes and functions from internal modules to provide a clean public interface. It also defines the _ObjectTracker singleton and _BaseObject class to monitor the creation and destruction of client objects for debugging and resource management.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\__init__.py",
+          "file_path": "dxlclient/__init__.py",
           "importance_score": 0.9,
           "interfaces": [
             {
@@ -1422,7 +1422,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file allows the dxlclient package to be executed directly as a module, delegating the execution to the cli_run function defined in the _cli module.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\__main__.py",
+          "file_path": "dxlclient/__main__.py",
           "importance_score": 0.4,
           "interfaces": [],
           "name": "__main__.py",
@@ -1453,7 +1453,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module implements the core logic for handling asynchronous message processing. It defines a base _CallbackManager and specific subclasses for Request, Response, and Event callbacks, ensuring that messages are dispatched to the correct handlers based on channel topics and wildcard patterns.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_callback_manager.py",
+          "file_path": "dxlclient/_callback_manager.py",
           "importance_score": 0.95,
           "interfaces": [
             {
@@ -1524,7 +1524,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module handles differences between Python 2 and 3, specifically regarding dictionary iteration and string type checking. It ensures the rest of the codebase can use consistent APIs regardless of the Python version.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_compat.py",
+          "file_path": "dxlclient/_compat.py",
           "importance_score": 0.3,
           "interfaces": [
             {
@@ -1579,7 +1579,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module provides static utility methods for generating wildcard patterns from topics, validating callbacks, and managing file system operations like creating directories and saving files. It also defines the WildcardCallback base class.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_dxl_utils.py",
+          "file_path": "dxlclient/_dxl_utils.py",
           "importance_score": 0.8,
           "interfaces": [
             {
@@ -1655,7 +1655,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module centralizes the definition of directory paths and file names used by the DXL client for caching, configuration, keystores, and logs. It provides functions to retrieve these paths, ensuring consistency across the application.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_global_settings.py",
+          "file_path": "dxlclient/_global_settings.py",
           "importance_score": 0.7,
           "interfaces": [
             {
@@ -1695,7 +1695,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "config",
           "dependencies": [],
           "detailed_description": "This module defines the product ID, name, and version of the DXL client. It is used for packaging and identifying the client in logs and network communications.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_product_props.py",
+          "file_path": "dxlclient/_product_props.py",
           "importance_score": 0.5,
           "interfaces": [
             {
@@ -1744,7 +1744,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module implements the RequestManager class, which is responsible for sending requests to the DXL fabric and managing the lifecycle of these requests. It handles both synchronous requests (waiting for a response) and asynchronous requests (invoking a callback upon response).",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_request_manager.py",
+          "file_path": "dxlclient/_request_manager.py",
           "importance_score": 0.95,
           "interfaces": [
             {
@@ -1829,7 +1829,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module defines the ThreadPool and ThreadPoolWorker classes, which allow for the concurrent execution of tasks, such as processing incoming DXL messages. It uses a queue to manage tasks and a set of worker threads to consume them.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_thread_pool.py",
+          "file_path": "dxlclient/_thread_pool.py",
           "importance_score": 0.7,
           "interfaces": [
             {
@@ -1893,7 +1893,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module provides the UuidGenerator class, which generates UUIDs in a specific format (lowercase with enclosing brackets) required by the McAfee Agent and DXL fabric. It also provides methods to convert between UUID objects and strings.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_uuid_generator.py",
+          "file_path": "dxlclient/_uuid_generator.py",
           "importance_score": 0.6,
           "interfaces": [
             {
@@ -1974,7 +1974,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file implements the Broker class which encapsulates the connection details for a DXL broker, such as host name, IP address, port, and unique ID. It provides static methods to parse broker URLs and internal methods to test connectivity, supporting both direct and proxied connections.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\broker.py",
+          "file_path": "dxlclient/broker.py",
           "importance_score": 0.85,
           "interfaces": [
             {
@@ -2064,7 +2064,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file provides the callback interfaces required for asynchronous message handling in the DXL client. It defines MessageCallback as the base, with specific subclasses EventCallback, RequestCallback, and ResponseCallback that users must implement to receive specific message types.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\callbacks.py",
+          "file_path": "dxlclient/callbacks.py",
           "importance_score": 0.75,
           "interfaces": [
             {
@@ -2146,7 +2146,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This is the core module of the library, containing the DxlClient class which manages the MQTT connection, subscription lifecycle, message dispatching, and service registration. It handles reconnection logic, TLS configuration, and thread management for asynchronous operations.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\client.py",
+          "file_path": "dxlclient/client.py",
           "importance_score": 0.98,
           "interfaces": [
             {
@@ -2243,7 +2243,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module handles the configuration of the DXL client, supporting both programmatic construction and loading from configuration files. It validates required fields like certificates and broker lists, and manages settings for TLS, reconnection, and proxying.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\client_config.py",
+          "file_path": "dxlclient/client_config.py",
           "importance_score": 0.9,
           "interfaces": [
             {
@@ -2309,7 +2309,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "types",
           "dependencies": [],
           "detailed_description": "This file provides a hierarchy of exceptions derived from DxlException, allowing specific error handling for issues like malformed broker URIs, wait timeouts, and invalid proxy configurations.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\exceptions.py",
+          "file_path": "dxlclient/exceptions.py",
           "importance_score": 0.6,
           "interfaces": [
             {
@@ -2373,7 +2373,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module implements the core data structures for DXL communication. It defines the abstract base class Message which handles common fields like message ID, source/destination topics, and tenant GUIDs. It provides versioned packing and unpacking logic to ensure backward compatibility with different DXL protocol versions (v0-v3). The module also defines the concrete message types used for one-to-many (Event) and one-to-one (Request/Response) communication patterns.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\message.py",
+          "file_path": "dxlclient/message.py",
           "importance_score": 0.95,
           "interfaces": [
             {
@@ -2473,7 +2473,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module provides the mechanism for applications to expose services to the DXL fabric. The ServiceRegistrationInfo class holds the service metadata, topics, and associated request callbacks. It manages the registration state using threading primitives (Condition, RLock) to synchronize registration and unregistration events. An internal _ServiceRegistrationHandler class manages the timer-based re-registration logic to keep the service alive on the fabric.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\service.py",
+          "file_path": "dxlclient/service.py",
           "importance_score": 0.9,
           "interfaces": [
             {
@@ -2555,7 +2555,7 @@ Code analysis results from preprocessing phase, including definitions of functio
         "service.py"
       ],
       "name": "dxlclient",
-      "path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient",
+      "path": "dxlclient",
       "purpose": "other",
       "subdirectory_count": 1,
       "summary": "The dxlclient directory constitutes the core Python client library for the McAfee Data Exchange Layer (DXL), providing the primary DxlClient interface for MQTT-based communication, message serialization, and service registration. It integrates configuration management, broker connection logic, and thread-based message routing to enable secure, resilient interaction with the DXL fabric."
@@ -2592,7 +2592,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module defines the `cli_run` function which acts as the primary entry point for the command-line tool. It constructs the top-level `argparse.ArgumentParser` with global flags like `--silent` and `--verbose`. It dynamically registers subcommands by iterating through a list of subcommand classes and maps the parsed arguments to the corresponding execution method. It also handles global exception catching and logging setup.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_cli\\__init__.py",
+          "file_path": "dxlclient/_cli/__init__.py",
           "importance_score": 0.9,
           "interfaces": [
             {
@@ -2683,7 +2683,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module contains the implementation of the specific CLI subcommands. It defines abstract and concrete classes that inherit from a base pattern, each providing `add_parser_args` to define their specific CLI flags and `execute` to perform the business logic. It includes helper functions to prompt users for sensitive information like passwords and to construct complex argument parsers for crypto and server connection parameters.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_cli\\_cli_subcommands.py",
+          "file_path": "dxlclient/_cli/_cli_subcommands.py",
           "importance_score": 0.95,
           "interfaces": [
             {
@@ -2759,7 +2759,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module encapsulates the logic for creating cryptographic artifacts required for DXL client provisioning. It defines the `X509Name` class to hold distinguished name attributes and the `CsrAndPrivateKeyGenerator` to produce the actual key pairs and CSRs. It supports RSA keys of various sizes and EC keys with specific curves, using the `cryptography` library for the underlying operations.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_cli\\_crypto.py",
+          "file_path": "dxlclient/_cli/_crypto.py",
           "importance_score": 0.85,
           "interfaces": [
             {
@@ -2847,7 +2847,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module provides the `ManagementService` class which acts as a client for the remote DXL Management Service. It manages the `requests.Session` for HTTP/HTTPS communication, handling Basic Authentication and TLS certificate verification. It includes a custom `HTTPAdapter` to relax strict TLS verification for private CAs and provides detailed error messages for TLS failures.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_cli\\_management_service.py",
+          "file_path": "dxlclient/_cli/_management_service.py",
           "importance_score": 0.8,
           "interfaces": [
             {
@@ -2931,7 +2931,7 @@ Code analysis results from preprocessing phase, including definitions of functio
         "_management_service.py"
       ],
       "name": "_cli",
-      "path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\dxlclient\\_cli",
+      "path": "dxlclient/_cli",
       "purpose": "other",
       "subdirectory_count": 0,
       "summary": "The `_cli` directory serves as the command-line interface layer for the `dxlclient` package, providing the entry point for user interactions. It orchestrates argument parsing, logging configuration, and the execution of specific subcommands such as certificate generation and client provisioning. The files work together to translate CLI inputs into high-level operations involving cryptographic key management and secure communication with a remote Management Service."
@@ -2943,7 +2943,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "module",
           "dependencies": [],
           "detailed_description": "This file marks the 'examples' directory as a Python package. It contains no code or logic, serving only to make the directory importable as a module.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\__init__.py",
+          "file_path": "examples/__init__.py",
           "importance_score": 0.1,
           "interfaces": [],
           "name": "__init__.py",
@@ -2990,7 +2990,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This module sets up the logging framework for the examples, directing output to the console with a specific format. It also defines the path to the 'dxlclient.config' file and provides a 'prompt' function that handles compatibility between Python 2 and 3 input methods.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\common.py",
+          "file_path": "examples/common.py",
           "importance_score": 0.6,
           "interfaces": [
             {
@@ -3039,7 +3039,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "config",
           "dependencies": [],
           "detailed_description": "This INI-style configuration file serves as a template for users to configure their DXL client. It contains sections for Certificates, Brokers, and BrokersWebSockets, with placeholder values for paths and connection parameters.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\dxlclient.config",
+          "file_path": "examples/dxlclient.config",
           "importance_score": 0.5,
           "interfaces": [],
           "name": "dxlclient.config",
@@ -3058,7 +3058,7 @@ Code analysis results from preprocessing phase, including definitions of functio
         "dxlclient.config"
       ],
       "name": "examples",
-      "path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples",
+      "path": "examples",
       "purpose": "other",
       "subdirectory_count": 5,
       "summary": "This directory contains shared utility code and configuration templates for DXL Python SDK examples. It provides a common logging setup, configuration file path resolution, and a cross-compatible input prompt function to support the various sample scripts in the subdirectories."
@@ -3103,7 +3103,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This script initializes a DXL client from a configuration file and connects to a broker. It provides an interactive loop where the user can trigger the publication of an event with a sample payload to the topic '/isecg/sample/event'. It serves as a basic example of the publish pattern in DXL.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\advanced\\event_publisher_sample.py",
+          "file_path": "examples/advanced/event_publisher_sample.py",
           "importance_score": 0.3,
           "interfaces": [],
           "name": "event_publisher_sample.py",
@@ -3153,7 +3153,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This script sets up a DXL client and registers an event callback for the topic '/isecg/sample/event'. It defines a MyEventCallback class that inherits from EventCallback to process incoming events. The script keeps the client connected and listening for events until the user chooses to quit.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\advanced\\event_subscriber_sample.py",
+          "file_path": "examples/advanced/event_subscriber_sample.py",
           "importance_score": 0.3,
           "interfaces": [
             {
@@ -3235,7 +3235,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This script illustrates how to send requests to a DXL service and handle responses. It supports synchronous requests that block until a response is received and asynchronous requests that use a callback to handle the response. It includes error handling for error responses.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\advanced\\service_invoker_sample.py",
+          "file_path": "examples/advanced/service_invoker_sample.py",
           "importance_score": 0.4,
           "interfaces": [
             {
@@ -3326,7 +3326,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This script shows how to create a service provider by registering a service with the DXL fabric. It defines a request callback to process incoming requests and send back responses. The service is registered synchronously with a timeout.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\advanced\\service_provider_sample.py",
+          "file_path": "examples/advanced/service_provider_sample.py",
           "importance_score": 0.4,
           "interfaces": [
             {
@@ -3373,7 +3373,7 @@ Code analysis results from preprocessing phase, including definitions of functio
         "event_subscriber_sample.py"
       ],
       "name": "advanced",
-      "path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\advanced",
+      "path": "examples/advanced",
       "purpose": "other",
       "subdirectory_count": 0,
       "summary": "This directory contains four advanced sample scripts demonstrating the IBM DXL (Distributed eXchange Language) client library's capabilities for event publishing, event subscription, service invocation, and service provision. The files serve as interactive tutorials that illustrate how to configure the DXL client, connect to a broker, and handle synchronous/asynchronous messaging patterns using callbacks."
@@ -3426,7 +3426,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This script illustrates the publish/subscribe pattern in DXL. It defines a custom EventCallback subclass to handle incoming events, uses a threading Condition to synchronize the count of received messages, and loops to send 1000 events to a specific topic. It measures the elapsed time for the entire process to provide performance insight.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\basic\\event_example.py",
+          "file_path": "examples/basic/event_example.py",
           "importance_score": 0.4,
           "interfaces": [
             {
@@ -3516,7 +3516,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This script showcases the request/response pattern in DXL. It defines a RequestCallback subclass to process incoming requests and generate responses. It registers a service on a specific topic and then acts as a client to send a synchronous request to that service, verifying the response payload.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\basic\\service_example.py",
+          "file_path": "examples/basic/service_example.py",
           "importance_score": 0.4,
           "interfaces": [
             {
@@ -3560,7 +3560,7 @@ Code analysis results from preprocessing phase, including definitions of functio
         "service_example.py"
       ],
       "name": "basic",
-      "path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\basic",
+      "path": "examples/basic",
       "purpose": "other",
       "subdirectory_count": 0,
       "summary": "This directory contains basic sample scripts demonstrating fundamental DXL client operations, specifically event publishing/subscribing and service registration/request-response patterns. The files serve as educational examples showing how to integrate with the DXL fabric using the Python client library."
@@ -3605,7 +3605,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file serves as a functional example for developers to understand how to use the DXL client to communicate with the MAR service. It handles the full lifecycle of a search request, including error handling and result parsing. The script is self-contained and relies on a common configuration module for logging and client setup.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\mar\\search_example.py",
+          "file_path": "examples/mar/search_example.py",
           "importance_score": 0.4,
           "interfaces": [
             {
@@ -3648,7 +3648,7 @@ Code analysis results from preprocessing phase, including definitions of functio
         "search_example.py"
       ],
       "name": "mar",
-      "path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\mar",
+      "path": "examples/mar",
       "purpose": "other",
       "subdirectory_count": 0,
       "summary": "This directory contains a single example script demonstrating how to interact with the McAfee Active Response (MAR) API via the DXL fabric. It illustrates the workflow for creating, starting, polling, and retrieving results from a MAR search query."
@@ -3660,7 +3660,7 @@ Code analysis results from preprocessing phase, including definitions of functio
           "code_purpose": "config",
           "dependencies": [],
           "detailed_description": "This file serves as a configuration module for the service wrapper and invoker. It defines the API_KEY required for authenticating with the OpenWeatherMap API, the SERVICE_NAME used for DXL service registration, and the SERVICE_CURRENT_WEATHER_TOPIC which specifies the message topic for current weather requests.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\servicewrapper\\openweather_common.py",
+          "file_path": "examples/servicewrapper/openweather_common.py",
           "importance_score": 0.4,
           "interfaces": [],
           "name": "openweather_common.py",
@@ -3717,7 +3717,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This script acts as a test client for the DXL service. It initializes a DxlClient using configuration from a file, connects to the fabric, and constructs a Request message targeting the current weather topic. It sends the request with a sample payload (ZIP code) and logs the JSON response or any errors encountered.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\servicewrapper\\openweather_service_invoker.py",
+          "file_path": "examples/servicewrapper/openweather_service_invoker.py",
           "importance_score": 0.5,
           "interfaces": [],
           "name": "openweather_service_invoker.py",
@@ -3791,7 +3791,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file implements the core logic for exposing the OpenWeatherMap API on the DXL fabric. It defines a CurrentWeatherCallback class that intercepts DXL requests, constructs an HTTP request to the OpenWeatherMap API using the provided query parameters and API key, and sends the HTTP response back as a DXL response. It registers this callback with the DXL client and keeps the process running indefinitely.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\servicewrapper\\openweather_service_wrapper.py",
+          "file_path": "examples/servicewrapper/openweather_service_wrapper.py",
           "importance_score": 0.7,
           "interfaces": [
             {
@@ -3837,7 +3837,7 @@ Code analysis results from preprocessing phase, including definitions of functio
         "openweather_common.py"
       ],
       "name": "servicewrapper",
-      "path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\servicewrapper",
+      "path": "examples/servicewrapper",
       "purpose": "other",
       "subdirectory_count": 0,
       "summary": "This directory contains a sample implementation for wrapping the OpenWeatherMap REST API as a DXL service. It includes a service wrapper that registers a callback to handle weather requests, a client invoker to test the service, and a common configuration file for shared constants."
@@ -3882,7 +3882,7 @@ Code analysis results from preprocessing phase, including definitions of functio
             }
           ],
           "detailed_description": "This file serves as a demonstration of the DXL client library's capabilities for interacting with the TIE service. It defines helper functions for hash conversion and reputation retrieval, and includes a main execution block that queries specific known files (notepad.exe and EICAR) to display their reputation data.",
-          "file_path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\tie\\file_rep_sample.py",
+          "file_path": "examples/tie/file_rep_sample.py",
           "importance_score": 0.4,
           "interfaces": [
             {
@@ -3945,7 +3945,7 @@ Code analysis results from preprocessing phase, including definitions of functio
         "file_rep_sample.py"
       ],
       "name": "tie",
-      "path": "C:\\src\\NeoForge\\NeoForge\\out\\gpu_doku_lauf\\projekte\\opendxl-client-python\\quelle\\examples\\tie",
+      "path": "examples/tie",
       "purpose": "other",
       "subdirectory_count": 0,
       "summary": "This directory contains a single sample script demonstrating how to interact with the McAfee Threat Intelligence Exchange (TIE) DXL service. It provides a practical example of constructing DXL requests to retrieve file reputation data based on MD5 and SHA-1 hashes."
